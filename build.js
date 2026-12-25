@@ -40,6 +40,11 @@ async function build() {
 	console.log( "... cleaned /dist/" );
 
 	await copyWebsiteFiles( sourceDirectory );
+	await fs.mkdir( path.join( outputDirectory, "common" ), { recursive: true } );
+	await fs.copyFile(
+		path.join( sourceDirectory, "common", "ico.png" ),
+		path.join( outputDirectory, "common", "ico.png" ),
+	);
 	await fs.copyFile(
 		path.join( root, "licence.md" ),
 		path.join( outputDirectory, "licence.md" ),
@@ -60,7 +65,7 @@ async function build() {
 		),
 		esbuild.build( {
 			entryPoints: {
-				"assets/email-links": "src/shared/email-links.ts",
+				"assets/email-links": "src/common/email-links.ts",
 				"statistik-1/uebungsfragen/index":
 					"src/statistik-1/uebungsfragen/index.ts",
 				"for-meth/uebungsfragen/index":

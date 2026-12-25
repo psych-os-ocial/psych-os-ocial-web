@@ -1,5 +1,5 @@
 
-import type { ExerciseQuestion } from "../../shared/exercise-questions";
+import type { ExerciseQuestion } from "../../common/exercise-questions";
 
 export const questions: ExerciseQuestion[] = [
 	{

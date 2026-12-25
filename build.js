@@ -31,13 +31,21 @@ async function compileLess( inputPath, outputPath ) {
 }
 
 async function build() {
-	const isDebugBuild = process.argv[ 2 ] === "debug";
+	const timeStart = Date.now();
+	const isDebugBuild = ( ~process.argv.indexOf( "debug" ) ? true : false );
+	console.log( `Building ${ isDebugBuild ? "debug " : "" }...` );
+
+	/** Clean build folder */
+	await fs.rm( "dist", { recursive: true, force: true } );
+	console.log( "... cleaned /dist/" );
 
 	await copyWebsiteFiles( sourceDirectory );
 	await fs.copyFile(
 		path.join( root, "licence.md" ),
 		path.join( outputDirectory, "licence.md" ),
 	);
+	console.log( "... copied files" );
+
 	await Promise.all( [
 		compileLess(
 			path.join( sourceDirectory, "main.less" ),
@@ -67,6 +75,11 @@ async function build() {
 			outdir: "dist",
 		} ),
 	] );
+	console.log( "... built js + css" );
+
+	const timeEnd = Date.now();
+	const buildTimeInSec = ( timeEnd - timeStart ) / 1000;
+	console.log( "Finished in " + buildTimeInSec.toFixed( 3 ) + " s." )
 }
 
 build().catch( error => {

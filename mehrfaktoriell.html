@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en-US">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>Mehrfaktorielle Mittelwertsdiagramme</title>
+		<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACwUlEQVRYR+2XX0hTcRTHv+deQ9nWda4IVmFzPtijZZFG/8j+PKwwgsp8ip4MeiooEXswpEng0x566tFyK8yyoIeCEtIeahCsB8EyQzaI1LvbklnbfvGb69c2r27CvaOgz9M55174fX/nnN+590cA4HK5thJRLxEdBLCWx0zkG4DnjLGOycnJceKLS5I0BsAuXikNKmOskWpqaoaIqKU0ay5hkNxut2ZG2quSErYslKXtT+UJqHIq8yQHjQtgwgVwc9ohbD2ubJ4Vth4yA1qiVuyKlYMyMb7AmC2O4cp5JH8HMxgu4KRqRWOsXPjZjNriGLLPC59jqACe9o6IXew8nxQYep3RnHKsWoA00CnsfNir92C+h8LXo98RwzvLD+H/ewIKleBqpBLSMkUwpAQrCeCcUC3YHasQfjaj1jiGqkxsQg4/hsejFjTFKkQe+M7HrAt4bC/iGBqFPSnBtVCWngFTyw8i8wQUi2kCNjkS2FYbT9vBDxUIzy6O5XwMF7BGZug6M4PTezRImXqnGDAwouDGvXX4mdcEhgvobvuK1r38+7aUOy8VdA+sFz7HUAE87c96Poud55NMAYeuVeeUw1ABx3bG0Hf+i/D1uHR7A568sQnfMAGKouBo/Rx6zk6JmB4FBYzf+ihsPeouuIXtdDohyzI0TUMgEMAjvw8Xd/ggS+KVHHgJmruqEZlboQSFBHj6jsBisSAUCsHv9yMYDMLr9cLj8aRj55reom2/fhP2v1Bw3V+gCQsJGP4+CJvNhvb2djQ0NCAcDiMSiYjn/Bh2nppB674/x5Dv/O6Igt77RRzDQgIOew9AVdV02ldioyOB7bVxMLY4iLLTns2qBWT3gBH8F/BXZMCUi0mRRHkGHvA/KREqIUQU4HfDOiJ6XerLKWNsRpbl+vRUyIjwAmjmY93kJGhE9JSILk9MTEz/Aq52LoxS9cWTAAAAAElFTkSuQmCC" />
+
+		<style>
+			.UniOSRot {    color: rgb(  172,    6,   52 ); }
+			.UniOSGelb {   color: rgb(  251,  185,    0 ); }
+			.UniOSGrau1 {  color: rgb(   62,   62,   62 ); }
+			.UniOSGrau2 {  color: rgb(  128,  128,  128 ); }
+			.UniOSGrau3 {  color: rgb(  229,  229,  229 ); }
+			.Blau1 {       color: rgb(    5,   20,  110 ); }
+			.Blau2 {       color: rgb(   37,  134,  166 ); }
+			.Blau3 {       color: rgb(   45,  184,  197 ); }
+
+			.color0 { color:   #EEE; }
+			svg .fill0 { fill: #EEE; }
+			.color1 { color:   #A03; } /* AC0634 */
+			svg .fill1 { fill: #A03; } /* AC0634 */
+			.color2 { color:   #FB0; } /* FBB900 */
+			svg .fill2 { fill: #FB0; } /* FBB900 */
+			.color3 { color:   #28A; } /* 2586A6 */
+			svg .fill3 { fill: #28A; } /* 2586A6 */
+
+			body {
+				color: #EEE;
+				background: #222;
+				padding: 4em 2vw 0 2vw;
+				max-width: 60em;
+			}
+			div#title {
+				position: absolute;
+				top: 0; left: 0; right: 0; height: 1.8em;
+				align-content: center;
+				color: #EEE;
+				background: #A03;
+				font-family: Signika, sans-serif;
+				font-size: 1.5em;
+				padding: 0.3em 1em;
+			}
+			h2 {
+				margin: .8em 0 .3em 0;
+				color: #FB0;
+				font-family: Signika, sans-serif;
+				/* padding: 0 1em 0 1em; */
+			}
+
+			svg {
+				user-select: none;
+
+				.line {
+					fill: none;
+					stroke: #EEE;
+					stroke-width: 0.1;
+				}
+				.thin {
+					stroke-width: 0.05;
+				}
+				.grid {
+					stroke: #444;
+					stroke-width: 0.05;
+				}
+
+				text {
+					font-size: 0.8px;
+					font-family: math;
+					text-align: left;
+					text-anchor: start;
+					fill: #EEE;
+				}
+				.svgSub {
+					/** Because <math> inside svg won't work
+					 * and I'm not happy with `baseline-shift: sub` */
+					font-size: 73%;
+					baseline-shift: sub;
+				}
+				g#xLabel text {
+					text-align: center;
+					text-anchor: middle;
+				}
+			}
+
+			button {
+				color: #EEE;
+				background: #444;
+				margin: .5em;
+				padding: 0.3em 1em;
+				border-radius: 0.5em;
+				user-select: none;
+			}
+			button:active {
+				background: #222;
+			}
+
+			.card {
+				margin: 1em;
+				padding: 0.3em .5em;
+				border-left: 0.2em solid #FB0;
+				background: #444;
+			}
+			.card>:first-child {
+				font-weight: bold;
+			}
+
+			#analysis {
+				strong {
+					color: #A03;
+				}
+			}
+
+			#MW {
+				display: grid;
+				grid-template-columns: max-content max-content repeat(3, minmax(2.8em, 4.5em));
+				gap: 0.4em;
+				align-items: center;
+				user-select: none;
+				max-width: 100%;
+
+				.faktorA {
+					grid-column: 3 / 6;
+					text-align: center;
+					font-weight: bold;
+				}
+
+				.faktorB {
+					grid-row: 3 / 6;
+					grid-column: 1;
+					writing-mode: vertical-rl;
+					padding: 0.5em;
+					transform: rotate(180deg);
+					text-align: center;
+					font-weight: bold;
+					justify-self: center;
+				}
+
+				.tdLabelA {
+					text-align: center;
+					font-weight: bold;
+					padding: 0.2em 0;
+				}
+
+				.tdLabelA svg {
+					display: inline;
+					height: 1em;
+				}
+
+				.labelB {
+					font-weight: bold;
+					text-align: right;
+					padding-right: 0.4em;
+				}
+
+				input {
+					width: 100%;
+					box-sizing: border-box;
+					text-align: center;
+					padding: 0.4em 0.2em;
+					border-radius: 0.3em;
+				}
+			}
+
+			/* Kompakter auf sehr schmalen Handy-Displays */
+			@media (max-width: 380px) {
+				#MW {
+					grid-template-columns: auto auto repeat(3, 1fr);
+					gap: 0.25em;
+				}
+			}
+
+			div.accordion {
+				margin: 0.5em 0;
+				padding: 0.5em;
+				background: #333;
+			}
+			div.accordion>:first-child {
+				margin-top: 0;
+			}
+			div.accordion>:first-child::before {
+				content: "▸";
+				padding-right: 0.2em;
+			}
+			div.accordion.opened>:first-child::before {
+				content: "▾";
+			}
+			div.accordion>div.wrapper {
+				display: grid;
+				grid-template-rows: 0fr;
+				transition: grid-template-rows 0.2s ease-out;
+			}
+			div.accordion.opened>div.wrapper {
+				grid-template-rows: 1fr;
+			}
+			div.accordion>div.wrapper>* {
+				overflow: hidden;
+			}
+
+			input {
+				padding: 0.2em;
+				background: #444;
+				color: #EEE;
+				border-style: outset;
+				text-align: right;
+			}
+			input:disabled {
+				background: #333;
+				color: #888;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="title">Mehrfaktorielle Mittelwertsdiagramme</div>
+
+		<svg id="profilePlot" viewBox="0 0 15 9.5" preserveAspectRatio="xMidYMid slice" role="img">
+			<g id="grid">
+				<path class="line grid"
+					d="M 1,1 H 11.5 M 1,2 H 11.5 M 1,3 H 11.5 M 1,4 H 11.5 M 1,5 H 11.5 M 1,6 H 11.5 M 1,7 H 11.5" />
+				<path class="line"
+					d="M 1,0.5 V 8.5 M 0.5,8 H 12" />
+				<path id="xTicks" class="line"
+					d="M 3,7.75 V 8.25 M 6.5,7.75 V 8.25 M 10,7.75 V 8.25" />
+			</g>
+			<g id="xLabel"><!-- created by JS --></g>
+			<g id="legend"><!-- created by JS --></g>
+			<g id="profileLines" class="line thin"><!-- created by JS --></g>
+			<g id="profileMarkers"><!-- created by JS --></g>
+		</svg>
+
+		<button type="button" onclick="changeAB()">Tausche Abszisse A/B</button>
+		<button type="button" onclick="setFaktorstufen( this, 0 )">Setze Faktorstufen A zu 2</button>
+		<button type="button" onclick="setFaktorstufen( this, 1 )">Setze Faktorstufen B zu 2</button>
+
+		<div class="accordion opened">
+			<h2>Verwendete Werte</h2>
+			<div class="wrapper"><div>
+
+
+				<div id="MW">
+					<div class="faktorA">Faktor A</div>
+
+					<div class="tdLabelA" style="grid-column: 3;"><math><msub><mi>a</mi><mn>1</mn></msub></math></div>
+					<div class="tdLabelA"><math><msub><mi>a</mi><mn>2</mn></msub></math></div>
+					<div class="tdLabelA"><math><msub><mi>a</mi><mn>3</mn></msub></math></div>
+
+					<div class="faktorB">Faktor B</div>
+
+					<div class="labelB color1"><math><msub><mi>b</mi><mn>1</mn></msub></math></div>
+					<td><input type="number" name="mw00" min="0" max="7" onchange="updateMW( this, 0, 0 )" onfocus="this.select()"/></td>
+					<td><input type="number" name="mw10" min="0" max="7" onchange="updateMW( this, 1, 0 )" onfocus="this.select()"/></td>
+					<td><input type="number" name="mw20" min="0" max="7" onchange="updateMW( this, 2, 0 )" onfocus="this.select()"/></td>
+
+					<div class="labelB color2"><math><msub><mi>b</mi><mn>2</mn></msub></math></div>
+					<td><input type="number" name="mw01" min="0" max="7" onchange="updateMW( this, 0, 1 )" onfocus="this.select()"/></td>
+					<td><input type="number" name="mw11" min="0" max="7" onchange="updateMW( this, 1, 1 )" onfocus="this.select()"/></td>
+					<td><input type="number" name="mw21" min="0" max="7" onchange="updateMW( this, 2, 1 )" onfocus="this.select()"/></td>
+
+					<div class="labelB color3"><math><msub><mi>b</mi><mn>3</mn></msub></math></div>
+					<td><input type="number" name="mw02" min="0" max="7" onchange="updateMW( this, 0, 2 )" onfocus="this.select()"/></td>
+					<td><input type="number" name="mw12" min="0" max="7" onchange="updateMW( this, 1, 2 )" onfocus="this.select()"/></td>
+					<td><input type="number" name="mw22" min="0" max="7" onchange="updateMW( this, 2, 2 )" onfocus="this.select()"/></td>
+				</div>
+
+				<button type="button" onclick="changeMwExample()">Anderes Beispiel</button>
+				<button type="button" onclick="changeMwRandom()">Zufällige Werte</button>
+			</div></div>
+		</div>
+
+		<div class="accordion" id="analysis">
+			<h2>Analyse</h2>
+			<div class="wrapper"><div>
+
+				<div class="card">
+					<div>Haupteffekt in Faktor A</div>
+					<div>Vielleicht.</div>
+				</div>
+				<div class="card">
+					<div>Haupteffekt in Faktor B</div>
+					<div>Vielleicht.</div>
+				</div>
+				<div class="card">
+					<div>Interaktion</div>
+					<div>Wohl Möglich.</div>
+				</div>
+				<div class="card">
+					<div>Art der Interaktion</div>
+					<div>Ordinal. Oder auch nicht.</div>
+				</div>
+				
+			</div></div>
+		</div>
+
+		<div class="accordion">
+			<h2>Aufgaben</h2>
+			<div class="wrapper"><div>
+				<ul>
+					<li>Zeichne den Graphen allein anhand der verwendeten Werte.</li>
+					<li>Zeichne den Graphen ab und vertausche die Abszisse/x-Achse.</li>
+					<li>Prüfe, ob ein Haupteffekt in A oder B vorliegt, anhand der Werte oder des Graphen.</li>
+					<li>Prüfe, ob eine Interaktion vorliegt, und wenn ja, welcher Art.</li>
+					<li>Manipuliere möglichst wenig Werte, um eine Interaktion aufzulösen.</li>
+					<li>Manipuliere möglichst wenig Werte, um die Art der Interaktion zu ändern.</li>
+				</ul>
+			</div></div>
+		</div>
+
+<script>
+			/** Zellenmittelwerte. Spalten: Faktorstufen A; Zeilen: Faktorstufen B.
+			 * yPos of the marker (scaled to svg coordinates). */
+			const zellenMW = [
+				[ 1, 3, 4 ],
+				[ 2, 4, 5 ],
+				[ 3, 6, 7 ],
+			];
+			/** Current xPos of the Markers. Depends on currentAbscissa.
+			 * Changes during animation. Scaled in svg units. */
+			const xPosMarker = [
+				[ 3, 6.5, 10 ],
+				[ 3, 6.5, 10 ],
+				[ 3, 6.5, 10 ],
+			];
+			/** Anzahl Stufen des Faktors A bzw. B. */
+			const faktorstufen = [ 3, 3 ];
+
+			/** Wich factor is displayed on the abscissa. 0: A, 1: B. */
+			let currentAbscissa = 0;
+
+			/** Number of profile lines and markers.
+			 * Updated by updatedLineAndStepData. */
+			let numberOfLines, numberOfSteps;
+			/** xPos der Marker für zweistufige bzw. dreistufige Abszisse.
+			 * Updated by updatedLineAndStepData.
+			 * Target value of animation. */
+			const xPositions = [ 3, 6.5, 10 ];
+
+			const svgProfilePlot     = document.getElementById( "profilePlot" );
+			const svgProfileLines    = document.getElementById( "profileLines" );
+			const svgProfileMarkers  = document.getElementById( "profileMarkers" );
+			const svgXLabel          = document.getElementById( "xLabel" );
+			const svgLegend          = document.getElementById( "legend" );
+			const inputMWs           = document.querySelectorAll( '#MW input[type="number"]' );
+			const divAnalyses        = document.querySelectorAll( "#analysis .card>:nth-child(2)" );
+
+			const profileDashArrays = [ "none", "0.3, 0.3", "0.1, 0.2" ];
+
+			/** Call this if either `faktorstufen` or `currentAbscissa` has changed. */
+			function updatedLineAndStepData() {
+				numberOfLines = faktorstufen[ 1 - currentAbscissa ];
+				numberOfSteps = faktorstufen[ currentAbscissa ];
+				if( numberOfSteps === 2 ) {
+					xPositions[ 1 ] = 10;
+					if( xPositions.length > 2 ) { xPositions.pop() };
+				} else {
+					xPositions[ 1 ] = 6.5;
+					xPositions[ 2 ] = 10; // This also pushes if previously popped.
+				}
+			}
+
+			function calcXPosMarker( animationProgress ) {
+				if( currentAbscissa == 0 ) {
+					// Changing the abscissa is the same as reversing the animation.
+					animationProgress = 1 - animationProgress;
+				}
+				const numberOfOldSteps = numberOfLines;
+				if( faktorstufen[ 0 ] === 2 && faktorstufen[ 1 ] === 2 ) {
+					xPosMarker[0][0] =                 3;
+					xPosMarker[0][1] =  10 - (  10 -   3 ) * animationProgress;
+					xPosMarker[1][0] =   3 - (   3 -  10 ) * animationProgress;
+					xPosMarker[1][1] =                10;
+				} else if( faktorstufen[ 0 ] === 3 && faktorstufen[ 1 ] === 2 ) {
+					xPosMarker[0][0] =                 3;
+					xPosMarker[0][1] = 6.5 - ( 6.5 -   3 ) * animationProgress;
+					xPosMarker[0][2] =  10 - (  10 -   3 ) * animationProgress;
+					xPosMarker[1][0] =   3 - (   3 -  10 ) * animationProgress;
+					xPosMarker[1][1] = 6.5 - ( 6.5 -  10 ) * animationProgress;
+					xPosMarker[1][2] =                10;
+				} else if( faktorstufen[ 0 ] === 2 && faktorstufen[ 1 ] === 3 ) {
+					xPosMarker[0][0] =                 3;
+					xPosMarker[0][1] =  10 - (  10 -   3 ) * animationProgress;
+					xPosMarker[1][0] =   3 - (   3 - 6.5 ) * animationProgress;
+					xPosMarker[1][1] =  10 - (  10 - 6.5 ) * animationProgress;
+					xPosMarker[2][0] =   3 - (   3 -  10 ) * animationProgress;
+					xPosMarker[2][1] =  10 - (  10 -  10 ) * animationProgress;
+				} else {
+					xPosMarker[0][0] =                 3;
+					xPosMarker[0][1] = 6.5 - ( 6.5 -   3 ) * animationProgress;
+					xPosMarker[0][2] =  10 - (  10 -   3 ) * animationProgress;
+					xPosMarker[1][0] =   3 - (   3 - 6.5 ) * animationProgress;
+					xPosMarker[1][1] =               6.5;
+					xPosMarker[1][2] =  10 - (  10 - 6.5 ) * animationProgress;
+					xPosMarker[2][0] =   3 - (   3 -  10 ) * animationProgress;
+					xPosMarker[2][1] = 6.5 - ( 6.5 -  10 ) * animationProgress;
+					xPosMarker[2][2] =                10;
+				}
+			}
+
+			function drawLines() {
+				let ans = "";
+				for( let iLine = 0; iLine < numberOfLines; iLine++ ) {
+					ans += '<path d="M ';
+					for( let iStep = 0; iStep < numberOfSteps; iStep++ ) {
+						if( iStep > 0 ) { ans += ' '; }
+						const stufeA = ( currentAbscissa == 0 ) ? iStep : iLine;
+						const stufeB = ( currentAbscissa == 0 ) ? iLine : iStep;
+						const xPos = xPosMarker[ stufeB ][ stufeA ];
+						const yPos = 8 - zellenMW[ stufeB ][ stufeA ];
+						ans += `${ xPos },${ yPos }`;
+						if( iStep == 0 ) { ans += ' L'; }
+					}
+					ans += ( `" stroke-dasharray="${ profileDashArrays[ iLine ] }"`
+						+ ' />' );
+				}
+				svgProfileLines.innerHTML = ans;
+			}
+
+			function drawMarker( xPos, yPos, stufeA, stufeB ) {
+				let ans = "";
+				switch( stufeA ) {
+					default:
+					case 0: {
+						ans = ( '<rect'
+							+ ` x="${ xPos - 0.2 }" y="${ yPos - 0.2 }"`
+							+ ' width="0.4" height="0.4"'
+						);
+						break;
+					}
+					case 1: {
+						ans = ( '<circle'
+							+ ` cx="${ xPos }" cy="${ yPos }"`
+							+ ' r="0.22"'
+						);
+						break;
+					}
+					case 2: {
+						ans = ( '<path'
+							+ ` d="M ${ xPos + 0.3 },${ yPos }`
+							+ ` l -0.3,-0.3 -0.3,0.3 0.3,0.3 z"`
+						);
+						break;
+					}
+				}
+				ans += ( ` class="fill${ stufeB + 1 }"`
+					+ ' />' );
+				return ans;
+			}
+
+			function drawMarkers( animationProgress ) {
+				let ans = "";
+				for( let ia = 0; ia < faktorstufen[ 0 ]; ia++ ) {
+					for( let ib = 0; ib < faktorstufen[ 1 ]; ib++ ) {
+						const xPos = xPosMarker[ ib ][ ia ];
+						const yPos = 8 - zellenMW[ ib ][ ia ];
+						ans += drawMarker( xPos, 8 - zellenMW[ ib ][ ia ], ia, ib );
+					}
+				}
+				svgProfileMarkers.innerHTML = ans;
+			}
+
+			function drawXLabel() {
+				let ans = "";
+				for( let iLabel = 0; iLabel < faktorstufen[ currentAbscissa ]; iLabel++ ) {
+					ans += ( `<text x="${ xPositions[ iLabel ] }" y="8.9">`
+						+ ( ( currentAbscissa === 0 ) ? "a" : "b" )
+						+ '<tspan class="svgSub">' + ( iLabel + 1 ) + '</tspan>'
+						+ '</text>'
+					);
+				}
+				svgXLabel.innerHTML = ans;
+			}
+
+			function drawLegend() {
+				const lastMW = ( ( currentAbscissa === 0 )
+					? zellenMW.map( row => row[ faktorstufen[ 0 ] - 1 ] ).slice( 0, faktorstufen[ 1 ] )
+					: zellenMW[ faktorstufen[ 1 ] - 1 ].slice( 0, faktorstufen[ 0 ] )
+				);
+				const legendItems = ( lastMW
+					.map( ( mw, index ) => ({ mw, index }) )
+					.sort( ( x, y ) => { return y.mw - x.mw } ) // sort descending
+				);
+
+				let ans = ""
+				for( let iLabel = 0; iLabel < legendItems.length; iLabel++ ) {
+					ans += ( '<path class="line"'
+						+ ` d="M 12,${ 1.5 + 1.5 * iLabel } H 13"`
+						+ ` stroke-dasharray="${ profileDashArrays[ legendItems[ iLabel ].index ] }" />`
+					);
+					ans += ( `<text x="13.2" y="${ 1.7 + 1.5 * iLabel }">`
+						+ ( ( currentAbscissa !== 0 ) ? "a" : "b" )
+						+ '<tspan style="baseline-shift: sub;">' + ( legendItems[ iLabel ].index + 1 ) + '</tspan>'
+						+ '</text>'
+					);
+				}
+				svgLegend.innerHTML = ans;
+			}
+
+			function writeAnalysis() {
+
+				function mathmlSub( variable, index ) {
+					return '<math xmlns="http://w3.org"><msub><mi>'
+						+ variable + '</mi><mn>'
+						+ index + '</mn></msub></math>';
+				}
+				function mathmlMeanSub( variable, index ) {
+					return '<math xmlns="http://w3.org"><mover accent="true"><msub><mi>'
+						+ variable + '</mi><mn>'
+						+ index + '</mn></msub><mo>&#x00AF;</mo></mover></math>';
+				}
+				function mathmlMeanAB( indexA, indexB ) {
+					return '<math xmlns="http://w3.org"><mover><mi>x</mi><mo>&#x00AF;</mo></mover><mo>{</mo><msub><mi>a</mi><mn>'
+						+ indexA + "</mn></msub><mo>,</mo><msub><mi>b</mi><mn>"
+						+ indexB + "</mn></msub><mo>}</mo></math>";
+				}
+				const randmittelwerte = [[],[]];
+				for( let ia = 0; ia < faktorstufen[ 0 ]; ia++ ) {
+					let tmp = 0;
+					for( let ib = 0; ib < faktorstufen[ 1 ]; ib++ ) {
+						tmp += zellenMW[ ib ][ ia ];
+					}
+					randmittelwerte[ 0 ][ ia ] = tmp / faktorstufen[ 1 ];
+				}
+				for( let ib = 0; ib < faktorstufen[ 1 ]; ib++ ) {
+					let tmp = 0;
+					for( let ia = 0; ia < faktorstufen[ 0 ]; ia++ ) {
+						tmp += zellenMW[ ib ][ ia ];
+					}
+					randmittelwerte[ 1 ][ ib ] = tmp / faktorstufen[ 0 ];
+				}
+
+				// Haupteffekt in Faktor A/B
+				function writeAnalysisHaupteffekt( variable, randmittelwerte, faktorstufen, nMean ) {
+					const randmittelwerteFixed = randmittelwerte.map( x => {
+						return ( ( ( x * 100 === (( x * 100 ) >> 0 ) ) ? "= " : "&asymp; " )
+							+ x.toFixed( 2 ) );
+					} );
+					let ans = ( "Die " + ( variable === "a" ? "Spalten" : "Zeilen" ) + "mittelwerte betragen "
+						+ mathmlMeanSub( variable, "1" )
+						+ ` = ( ${zellenMW[0][0]} + ${zellenMW[1][0]}`
+						+ ( ( nMean === 3 ) ? ` + ${zellenMW[2][0]}` : "" )
+						+ ` ) / ${nMean} `
+						+ randmittelwerteFixed[ 0 ]
+						+ ( ( faktorstufen === 3 ) ? " ," : " und" )
+						+ " " + mathmlMeanSub( variable, "2" )
+						+ randmittelwerteFixed[ 1 ]
+					);
+					if( faktorstufen === 3 ) {
+						ans += " und " + mathmlMeanSub( variable, "3" )
+							+ randmittelwerteFixed[ 2 ];
+					}
+					ans += " .<br />"
+					if( randmittelwerteFixed[ 0 ] === randmittelwerteFixed[ 1 ]
+						&& ( ( faktorstufen === 2 ) || ( randmittelwerteFixed[ 0 ] === randmittelwerteFixed[ 2 ] ) )
+					) {
+						ans += "Die Mittelwerte sind gleich, also liegt <em>kein</em> Haupteffekt in Faktor " + variable.toUpperCase() + " vor.";
+						ans = "<strong>Nein</strong>, liegt nicht vor.<br />" + ans;
+					} else {
+						ans += "Die Mittelwerte sind unterschiedlich, also liegt ein Haupteffekt in Faktor " + variable.toUpperCase() + " vor.";
+						ans = "<strong>Ja</strong>, liegt vor.<br />" + ans;
+					}
+					return ans;
+				}
+				divAnalyses[ 0 ].innerHTML = writeAnalysisHaupteffekt(
+					"a", randmittelwerte[ 0 ], faktorstufen[ 0 ], faktorstufen[ 1 ] );
+				divAnalyses[ 1 ].innerHTML = writeAnalysisHaupteffekt(
+					"b", randmittelwerte[ 1 ], faktorstufen[ 1 ], faktorstufen[ 0 ] );
+
+				// Interaktion
+				let tmp = "";
+				let interaktion = false;
+				function writeTestInteraktion( indexA0, indexA1, indexB0, indexB1, ab00, ab01, ab10, ab11 ) {
+					const difference = ab01 - ab00 - ab11 + ab10;
+					const isEqual = Math.abs( difference ) < 1e-8;
+					const floatEqual = Math.abs( difference ) < 0.01;
+					let ans = ( "<p>Test, ob die Differenz von " + mathmlSub( "a", indexA0 ) + " zu " + mathmlSub( "a", indexA1 )
+						+ " die gleiche für " + mathmlSub( "b", indexB0 ) + " und für " + mathmlSub( "b", indexB1 ) + " ist:"
+						+ "<br />"
+						+ `${mathmlMeanAB( indexB1, indexA0 )} - ${mathmlMeanAB( indexB0, indexA0 )} = ${ab01} - ${ab00} = ${ab01 - ab00}`
+						+ " <strong>" + ( isEqual ? "=" : ( floatEqual ? "≈" : "≠" ) ) + "</strong> "
+						+ `${mathmlMeanAB( indexB1, indexA1 )} - ${mathmlMeanAB( indexB0, indexA1 )} = ${ab11} - ${ab10} = ${ab11 - ab10}`
+						+ "<br />"
+						+ "<strong>⇒</strong> " + ( isEqual ? "hier keine " : ( floatEqual ? "hier (fast) keine " : "" ) ) + "Interaktion."
+						+ "</p>"
+					);
+					if( !floatEqual ) { interaktion = true; }
+					return ans;
+				}
+				tmp += writeTestInteraktion( "1", "2", "1", "2",
+					zellenMW[ 0 ][ 0 ], zellenMW[ 0 ][ 1 ], zellenMW[ 1 ][ 0 ], zellenMW[ 1 ][ 1 ] );
+				if( faktorstufen[ 0 ] === 3 ) {
+					tmp += writeTestInteraktion( "1", "3", "1", "2",
+						zellenMW[ 0 ][ 0 ], zellenMW[ 0 ][ 2 ], zellenMW[ 1 ][ 0 ], zellenMW[ 1 ][ 2 ] );
+				}
+				if( faktorstufen[ 1 ] === 3 ) {
+					tmp += writeTestInteraktion( "1", "2", "1", "3",
+						zellenMW[ 0 ][ 0 ], zellenMW[ 0 ][ 1 ], zellenMW[ 2 ][ 0 ], zellenMW[ 2 ][ 1 ] );
+				}
+				if( ( faktorstufen[ 0 ] === 3 ) && ( faktorstufen[ 1 ] === 3 ) ) {
+					tmp += writeTestInteraktion( "1", "3", "1", "3",
+						zellenMW[ 0 ][ 0 ], zellenMW[ 0 ][ 2 ], zellenMW[ 2 ][ 0 ], zellenMW[ 2 ][ 2 ] );
+				}
+
+				if( interaktion ) {
+					tmp = "<strong>Ja</strong>, liegt vor.<br />" + tmp;
+				} else {
+					tmp = "<strong>Nein</strong>, liegt nicht vor.<br />" + tmp;
+				}
+				divAnalyses[ 2 ].innerHTML = tmp;
+
+				// Ordinalität
+				if( interaktion === false ) {
+					divAnalyses[ 3 ].innerHTML = "Keine.";
+					return;
+				}
+				tmp = "";
+				const interaktionLinie = [ false, false ];
+				function writeTestOrdinal( line, indexLine0, indexLine1 ) {
+					const labelLine = ( line === 0 ) ? "a" : "b";
+					const labelMw   = ( line === 0 ) ? "b" : "a";
+					const mw0 = ( ( labelLine == "a" )
+						? zellenMW.map( arr => { return arr[ indexLine0 ]; } )
+						: zellenMW[ indexLine0 ].map( x => { return x; } ) // copy so we may pop() later.
+					);
+					const mw1 = ( ( labelLine == "a" )
+						? zellenMW.map( arr => { return arr[ indexLine1 ]; } )
+						: zellenMW[ indexLine1 ].map( x => { return x; } ) // copy so we may pop() later.
+					);
+					if( faktorstufen[ line ] === 2 ) { mw0.pop(); mw1.pop(); }
+
+					let ans = ( "<p>Test, ob sich " + mathmlSub( labelLine, indexLine0 )
+						+ " und " + mathmlSub( labelLine, indexLine1 ) + " schneiden:"
+						+ "<br />" );
+					const nMw = mw0.length;
+					let somethingIsGreater = false;
+					let somethingIsSmaller = false;
+					let somethingIsEqual = false;
+					for( let iMw = 0; iMw < nMw; iMw++ ) {
+						const thisIsGreater = mw0[ iMw ] - mw1[ iMw ] > +0.01; // Note: We only accept integer inputs, hence the high epsilon.
+						const thisIsSmaller = mw0[ iMw ] - mw1[ iMw ] < -0.01;
+						const thisIsEqual   = Math.abs( mw1[ iMw ] - mw0[ iMw ] ) < 1e-9;
+						ans += ( ""
+							+ mathmlMeanAB( iMw + 1, indexLine0 ) + " = " + mw0[ iMw ]
+							+ " <strong>" + ( thisIsGreater ? ">" : ( thisIsSmaller ? "<" : ( thisIsEqual ? "=" : "≈" ) ) ) + "</strong> "
+							+ mathmlMeanAB( iMw + 1, indexLine1 ) + " = " + mw1[ iMw ]
+						);
+						if( thisIsGreater ) { somethingIsGreater = true; }
+						if( thisIsSmaller ) { somethingIsSmaller = true; }
+						if( !thisIsGreater && !thisIsSmaller ) { somethingIsEqual = true; }
+						if( iMw < nMw - 2 ) { ans += " , " }
+						else if( iMw < nMw - 1 ) { ans += " und " }
+					}
+					ans += "<br />";
+					if( !somethingIsGreater && !somethingIsSmaller ) {
+						ans += "<strong>⇒</strong> Die Linien sind gleich, also nicht Bestandteil der Analyse."
+					} else if( somethingIsGreater && somethingIsSmaller ) {
+						interaktionLinie[ line ] = true;
+						ans += ( "<strong>⇒</strong> Die Linien schneiden sich."
+							+ " Der Haupteffekt in Faktor " + labelLine.toUpperCase()
+							+ " ist allein hierdurch mindestens eingeschränkt."
+						);
+					} else {
+						ans += ( "<strong>⇒</strong> Die Linien schneiden sich nicht."
+							+ " Der Haupteffekt in Faktor " + labelLine.toUpperCase()
+							+ " bleibt hier erhalten."
+						);
+						if( somethingIsEqual ) {
+							ans += ( " (Die Tatsache, dass sich die Linien tangieren wird ignoriert.)" );
+						}
+					}
+					return ans + "</p>";
+				}
+
+				tmp += writeTestOrdinal( 0, 0, 1 );
+				if( faktorstufen[ 0 ] === 3 ) {
+					tmp += writeTestOrdinal( 0, 0, 1 );
+					tmp += writeTestOrdinal( 0, 0, 2 );
+				}
+				tmp += writeTestOrdinal( 1, 0, 1 );
+				if( faktorstufen[ 1 ] === 3 ) {
+					tmp += writeTestOrdinal( 1, 0, 1 );
+					tmp += writeTestOrdinal( 1, 0, 2 );
+				}
+
+				if( interaktionLinie[ 0 ] === false && interaktionLinie[ 1 ] === false ) {
+					tmp = ( "<p><strong>Ordinale</strong> Interaktion.<br />"
+						+ "<emph>Keine</emph> der Profilkurven überschneidet sich, für beide Mittelwertsdiagramme."
+						+ " Wenngleich die Profil-Linien nicht parallel sind, bleibt die Rangfolge der Faktorstufen überall gleich."
+						+ " Die Interpretation der Haupteffekte ist <emph>nicht</emph> eingeschränkt."
+						+ "</p>"
+						+ tmp
+					);
+				} else if ( interaktionLinie[ 0 ] === true && interaktionLinie[ 1 ] === true ) {
+					tmp = ( "<p><strong>Disordinale</strong> Interaktion.<br />"
+						+ " Profilkurven überschneiden sich in beiden Mittelwertsdiagrammen."
+						+ " Die Rangfolge der Faktorstufen variiert, damit verlieren beide Haupteffekte ihre globale Aussagekraft."
+						+ "</p>"
+						+ tmp
+					);
+				} else {
+					tmp = ( "<p><strong>Semidisordinale / Hybride</strong> Interaktion.<br />"
+						+ " Profilkurven überschneiden sich in einem der Mittelwertsdiagramme, aber nicht im anderen."
+						+ " Die Rangfolge der Faktorstufen variiert in Faktor " + ( ( interaktionLinie[ 0 ] === true ) ? "A" : "B" )
+						+ " , damit verliert dieser Haupteffekt seine globale Aussagekraft."
+						+ " Der Haupteffekt in Faktor " + ( ( interaktionLinie[ 0 ] === false ) ? "A" : "B" )
+						+ " bleibt ist davon nicht betroffen und uneingeschränkt interpretierbar."
+						+ "</p>"
+						+ tmp
+					);
+				}
+
+				divAnalyses[ 3 ].innerHTML = tmp;
+			}
+
+			let tAnimationStart = undefined;
+			let tAnimationMax = 500; // Duration of animation in milliseconds.
+			let animationProgress = 1;
+
+			function profilePlot( onlyAnimation ) {
+				calcXPosMarker( animationProgress );
+				drawLines();
+				drawMarkers();
+				if( onlyAnimation !== true ) {
+					drawXLabel();
+					drawLegend();
+					writeAnalysis();
+				}
+			}
+
+			function animationLoop( tNow ) {
+				if( tAnimationStart === undefined ) {
+					tAnimationStart = tNow;
+				}
+				animationProgress = ( tNow - tAnimationStart ) / tAnimationMax;
+				// Keep in bounds of 0 % to 100 %. Also catches NaN.
+				if( ( animationProgress > 1 ) || !( animationProgress >= 0 ) ) {
+					animationProgress = 1;
+					// Animation complete.
+					tAnimationStart = undefined;
+					profilePlot(); // Plot the result one final time.
+				} else {
+					// Continue with the animation.
+					profilePlot( true );
+					window.requestAnimationFrame( animationLoop );
+				}
+			}
+
+			function changeAB() {
+				if( tAnimationStart !== undefined ) {
+					return; // Ongoing animation, ignore double request.
+				}
+				currentAbscissa = currentAbscissa === 0 ? 1 : 0;
+				updatedLineAndStepData();
+				window.requestAnimationFrame( animationLoop );
+			}
+
+			function setFaktorstufen( input, factor ) {
+				const oldValue = faktorstufen[ factor ];
+				const newValue = ( oldValue == 3 ) ? 2 : 3;
+				faktorstufen[ factor ] = newValue;
+				updatedLineAndStepData();
+
+				input.innerHTML = input.innerHTML.slice( 0, -1 ) + oldValue;
+				if( faktorstufen[ 0 ] === 2 ) {
+					inputMWs[ 2 ].setAttribute( "disabled", "true" );
+					inputMWs[ 5 ].setAttribute( "disabled", "true" );
+				} else {
+					inputMWs[ 2 ].removeAttribute( "disabled" );
+					inputMWs[ 5 ].removeAttribute( "disabled" );
+				}
+				if( faktorstufen[ 1 ] === 2 ) {
+					inputMWs[ 6 ].setAttribute( "disabled", "true" );
+					inputMWs[ 7 ].setAttribute( "disabled", "true" );
+				} else {
+					inputMWs[ 6 ].removeAttribute( "disabled" );
+					inputMWs[ 7 ].removeAttribute( "disabled" );
+				}
+				if( ( faktorstufen[ 0 ] === 2 ) || ( faktorstufen[ 1 ] === 2 ) ) {
+					inputMWs[ 8 ].setAttribute( "disabled", "true" );
+				} else {
+					inputMWs[ 8 ].removeAttribute( "disabled" );
+				}
+				profilePlot();
+			}
+
+			function updateMW( input, a, b ) {
+				let newValue = +input.value;
+				if( !( newValue >= 0 ) ) { newValue = 0; } // also catches NaN
+				if( newValue > 7 ) { newValue = 7; }
+				newValue = newValue << 0; // round to Integer
+				zellenMW[ b ][ a ] = newValue; // apply changes
+				input.value = "" + newValue; // give feedback
+				profilePlot();
+			}
+
+			/** Given `zellenMW`, display that in the html input for user feedback.
+			 * Call once during init and after changeMwExample() or changeMwRandom()
+			 * made changes to `zellenMW`. */
+			function readBackMwInputs() {
+				for( let ia = 0; ia < 3; ia++ ) {
+					for( let ib = 0; ib < 3; ib++ ) {
+						inputMWs[ ib * 3 + ia ].value = zellenMW[ ib ][ ia ];
+					}
+				}
+			}
+			function changeMwExample() {
+				const examples = [
+					[[ 2, 5, 6 ], [ 3, 4, 7 ], [ 1, 2, 4 ]],
+					[[ 1, 4, 5 ], [ 2, 5, 6 ], [ 3, 6, 7 ]],
+					[[ 3, 4, 7 ], [ 2, 3, 6 ], [ 1, 2, 5 ]],
+					[[ 3, 4, 5 ], [ 2, 3, 4 ], [ 3, 2, 5 ]],
+					[[ 5, 4, 6 ], [ 5, 6, 4 ], [ 5, 3, 7 ]],
+					[[ 4, 3, 5 ], [ 4, 3, 5 ], [ 4, 2, 6 ]],
+					[[ 3, 4, 5 ], [ 2, 4, 6 ], [ 1, 4, 7 ]],
+					[[ 3, 1, 3 ], [ 5, 7, 5 ], [ 4, 4, 4 ]],
+					[[ 2, 4, 3 ], [ 5, 7, 6 ], [ 3, 1, 2 ]],
+					[[ 7, 3, 2 ], [ 6, 2, 1 ], [ 5, 1, 3 ]],
+					// [[,,], [,,], [,,]],
+				]
+				const randomExample = examples[ ( Math.random() * examples.length ) << 0 ];
+				// Copy Array
+				zellenMW[ 0 ] = randomExample[ 0 ].map( x => x );
+				zellenMW[ 1 ] = randomExample[ 1 ].map( x => x );
+				zellenMW[ 2 ] = randomExample[ 2 ].map( x => x );
+				readBackMwInputs();
+				profilePlot();
+			}
+			function changeMwRandom() {
+				for( let ia = 0; ia < 3; ia++ ) {
+					for( let ib = 0; ib < 3; ib++ ) {
+						const tmp = ( ( Math.random() * 7 ) << 0 ) + 1
+						zellenMW[ ib ][ ia ] = tmp;
+					}
+				}
+				readBackMwInputs();
+				profilePlot();
+			}
+
+			// Once only calls to initialize stuff.
+			// Add accordion fold/unfold behavior
+			let scrollTimeout = undefined;
+			document.querySelectorAll( "div.accordion>:first-child" ).forEach( div => {
+				div.addEventListener( "click", event => {
+					const divAccordion = event.target.parentElement;
+					if( divAccordion.classList.contains( "opened" ) ) {
+						divAccordion.classList.remove( "opened" );
+					} else {
+						divAccordion.classList.add( "opened" );
+						clearTimeout( scrollTimeout );
+						scrollTimeout = setTimeout( () => {
+							divAccordion.scrollIntoView({ behavior: "smooth" });
+							scrollTimeout = undefined;
+						}, 200 );
+					}
+				} );
+			} );
+			// Add icons to table heading
+			document.querySelectorAll( ".tdLabelA" ).forEach( ( td, iTd ) => {
+				td.innerHTML = ( '<svg viewBox="0 0 0.8 0.8" role="img" display="inline">'
+					+ drawMarker( 0.4, 0.4, iTd, -1 )
+					+ '</svg>'
+					+ td.innerHTML
+				);
+			} );
+			// Initiate UI
+			readBackMwInputs();
+			updatedLineAndStepData();
+			profilePlot(); // Call once for initial drawing.
+
+		</script>
+	</body>
+</html>

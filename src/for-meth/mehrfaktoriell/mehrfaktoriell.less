@@ -1,0 +1,215 @@
+
+@import "../../colors.less";
+
+.UniOSRot {    color: rgb(  172,    6,   52 ); }
+.UniOSGelb {   color: rgb(  251,  185,    0 ); }
+.UniOSGrau1 {  color: rgb(   62,   62,   62 ); }
+.UniOSGrau2 {  color: rgb(  128,  128,  128 ); }
+.UniOSGrau3 {  color: rgb(  229,  229,  229 ); }
+.Blau1 {       color: rgb(    5,   20,  110 ); }
+.Blau2 {       color: rgb(   37,  134,  166 ); }
+.Blau3 {       color: rgb(   45,  184,  197 ); }
+
+.color0 { color: @color0; }
+svg .fill0 { fill: @color0; }
+.color1 { color: @color1; }
+svg .fill1 { fill: @color1; }
+.color2 { color: @color2; }
+svg .fill2 { fill: @color2; }
+.color3 { color: @color3; }
+svg .fill3 { fill: @color3; }
+
+body {
+	color: @color0;
+}
+#title {
+	margin: 0 0 1.5rem;
+	color: @color0;
+	font-family: Signika, sans-serif;
+}
+h2 {
+	margin: .8em 0 .3em 0;
+	color: @color2;
+	font-family: Signika, sans-serif;
+}
+
+svg {
+	user-select: none;
+	display: block;
+	width: min(100%, 55rem);
+	height: auto;
+
+	.line {
+		fill: none;
+		stroke: @color0;
+		stroke-width: 0.1;
+	}
+	.thin {
+		stroke-width: 0.05;
+	}
+	.grid {
+		stroke: @colorBG2;
+		stroke-width: 0.05;
+	}
+
+	text {
+		font-size: 0.8px;
+		font-family: math;
+		text-align: left;
+		text-anchor: start;
+		fill: @color0;
+	}
+	.svgSub {
+		/** Because <math> inside svg won't work
+			* and I'm not happy with `baseline-shift: sub` */
+		font-size: 73%;
+		baseline-shift: sub;
+	}
+	g#xLabel text {
+		text-align: center;
+		text-anchor: middle;
+	}
+}
+
+button:not(.accordion-toggle) {
+	color: @color0;
+	background: @colorBG2;
+	margin: .5em;
+	padding: 0.3em 1em;
+	border-radius: 0.5em;
+	user-select: none;
+}
+button:not(.accordion-toggle):active {
+	background: @colorBG0;
+}
+
+.card {
+	margin: 1em;
+	padding: 0.3em .5em;
+	border-left: 0.2em solid @color2;
+	background: @colorBG2;
+}
+.card>:first-child {
+	font-weight: bold;
+}
+
+#analysis {
+	strong {
+		color: @color1;
+	}
+}
+
+#MW {
+	display: grid;
+	grid-template-columns: max-content max-content repeat(3, minmax(2.8em, 4.5em));
+	gap: 0.4em;
+	align-items: center;
+	user-select: none;
+	max-width: 100%;
+
+	.faktorA {
+		grid-column: 3 / 6;
+		text-align: center;
+		font-weight: bold;
+	}
+
+	.faktorB {
+		grid-row: 3 / 6;
+		grid-column: 1;
+		writing-mode: vertical-rl;
+		padding: 0.5em;
+		transform: rotate(180deg);
+		text-align: center;
+		font-weight: bold;
+		justify-self: center;
+	}
+
+	.tdLabelA {
+		text-align: center;
+		font-weight: bold;
+		padding: 0.2em 0;
+	}
+
+	.tdLabelA svg {
+		display: inline;
+		height: 1em;
+	}
+
+	.labelB {
+		font-weight: bold;
+		text-align: right;
+		padding-right: 0.4em;
+	}
+
+	input {
+		width: 100%;
+		box-sizing: border-box;
+		text-align: center;
+		padding: 0.4em 0.2em;
+		border-radius: 0.3em;
+	}
+}
+
+/* Kompakter auf sehr schmalen Handy-Displays */
+@media (max-width: 380px) {
+	#MW {
+		grid-template-columns: auto auto repeat(3, 1fr);
+		gap: 0.25em;
+	}
+}
+
+div.accordion {
+	margin: 0.5em 0;
+	padding: 0.5em;
+	background: #333;
+}
+div.accordion>h2 {
+	margin-top: 0;
+}
+.accordion-toggle {
+	width: 100%;
+	padding: 0;
+	border: 0;
+	color: inherit;
+	background: transparent;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+.accordion-toggle::before {
+	content: "▸";
+	padding-right: 0.2em;
+}
+div.accordion.opened .accordion-toggle::before {
+	content: "▾";
+}
+div.accordion>div.wrapper {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.2s ease-out;
+}
+div.accordion.opened>div.wrapper {
+	grid-template-rows: 1fr;
+}
+div.accordion>div.wrapper>* {
+	overflow: hidden;
+}
+
+input {
+	padding: 0.2em;
+	background: @colorBG2;
+	color: @color0;
+	border-style: outset;
+	text-align: right;
+}
+input:disabled {
+	background: @colorBG1;
+	color: #888;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	div.accordion>div.wrapper {
+		transition: none;
+	}
+}
+

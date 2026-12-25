@@ -9,6 +9,7 @@ const sourceDirectory = path.join( root, "src" );
 const outputDirectory = path.join( root, "dist" );
 
 async function copyWebsiteFiles( directory ) {
+	if( !directory ) { directory = sourceDirectory; }
 	const entries = await fs.readdir( directory, { withFileTypes: true } );
 	for( const entry of entries ) {
 		const sourcePath = path.join( directory, entry.name );
@@ -39,7 +40,7 @@ async function build() {
 	await fs.rm( "dist", { recursive: true, force: true } );
 	console.log( "... cleaned /dist/" );
 
-	await copyWebsiteFiles( sourceDirectory );
+	await copyWebsiteFiles();
 	await fs.mkdir( path.join( outputDirectory, "common" ), { recursive: true } );
 	await fs.copyFile(
 		path.join( sourceDirectory, "common", "ico.png" ),
@@ -66,6 +67,7 @@ async function build() {
 		esbuild.build( {
 			entryPoints: {
 				"assets/email-links": "src/common/email-links.ts",
+				"statistik-1/index": "src/statistik-1/index.ts",
 				"statistik-1/uebungsfragen/index":
 					"src/statistik-1/uebungsfragen/index.ts",
 				"for-meth/uebungsfragen/index":

@@ -1,4 +1,6 @@
 
+import { addAccordionHandler } from "../../common/accordion";
+
 /** Zellenmittelwerte. Spalten: Faktorstufen A; Zeilen: Faktorstufen B.
  * yPos of the marker (scaled to svg coordinates). */
 const zellenMW = [
@@ -533,28 +535,7 @@ function changeMwRandom() {
 }
 
 // Once only calls to initialize stuff.
-// Add accordion fold/unfold behavior
-let scrollTimeout: number | undefined = undefined;
-document.querySelectorAll<HTMLButtonElement>( ".accordion-toggle" ).forEach( button => {
-	button.addEventListener( "click", () => {
-		const divAccordion = button.closest( ".accordion" );
-		if( !divAccordion ) {
-			return;
-		}
-		if( divAccordion.classList.contains( "opened" ) ) {
-			divAccordion.classList.remove( "opened" );
-			button.setAttribute( "aria-expanded", "false" );
-		} else {
-			divAccordion.classList.add( "opened" );
-			button.setAttribute( "aria-expanded", "true" );
-			clearTimeout( scrollTimeout );
-			scrollTimeout = setTimeout( () => {
-				divAccordion.scrollIntoView({ behavior: "smooth" });
-				scrollTimeout = undefined;
-			}, 200 );
-		}
-	} );
-} );
+addAccordionHandler();
 // Add icons to table heading
 document.querySelectorAll( ".tdLabelA" ).forEach( ( td, iTd ) => {
 	td.innerHTML = ( '<svg viewBox="0 0 0.8 0.8" role="img" display="inline">'

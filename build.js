@@ -64,10 +64,19 @@ async function build() {
 				"for-meth/mehrfaktoriell/mehrfaktoriell.css",
 			),
 		),
+		compileLess(
+			path.join( sourceDirectory, "statistik-1/nv-tabelle/nv-tabelle.less" ),
+			path.join(
+				outputDirectory,
+				"statistik-1/nv-tabelle/nv-tabelle.css",
+			),
+		),
 		esbuild.build( {
 			entryPoints: {
 				"assets/email-links": "src/common/email-links.ts",
 				"statistik-1/index": "src/statistik-1/index.ts",
+				"statistik-1/nv-tabelle/index":
+					"src/statistik-1/nv-tabelle/index.ts",
 				"statistik-1/uebungsfragen/index":
 					"src/statistik-1/uebungsfragen/index.ts",
 				"for-meth/uebungsfragen/index":

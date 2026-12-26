@@ -86,15 +86,16 @@
 						<li>Symmetrie:<br />P(Z&nbsp;&le;&nbsp;-z) = 1 - P(Z&nbsp;&le;&nbsp;+z)</li>
 						<li>Einsetzen von (III) in (II):<br />P(Z&nbsp;&ge;&nbsp;-z) = P(Z&nbsp;&le;&nbsp;+z)</li>
 					</ol>
-					<p>Soweit zum Hintergrund. In der Praxis ist eine wichtige Prüfung, ob wir eine Wahrscheinlichkeit größer 50&nbsp;% erwarten (also z = 0 mit eingeschlossen ist), oder kleiner 50&nbsp;% erwarten (also wir nur einen Randbereich von Z betrachteten). Wenn wir wissen was wir tun, könnte die Regel auch sein: Immer |z| nachschlagen und die Gegenwahrscheinlichkeit 1&nbsp;-&nbsp;p verwenden, damit es grob bezüglich der 50&nbsp;% passt.</p>
+					<p>Soweit zum Hintergrund. In der Praxis ist eine wichtige Prüfung, ob wir eine Wahrscheinlichkeit größer als 50&nbsp;% erwarten (also z = 0 mit eingeschlossen ist), oder kleiner als 50&nbsp;% erwarten (also wir nur einen Randbereich von Z betrachteten). Wenn wir wissen was wir tun, könnte die Regel auch sein: Immer |z| nachschlagen und die Gegenwahrscheinlichkeit 1&nbsp;-&nbsp;p so verwenden, damit es grob bezüglich der 50&nbsp;% passt.</p>
 				</div></div>
 			</div>
 
 			<div class="accordion opened">
 				<h2><button class="accordion-toggle" type="button" aria-expanded="true" aria-controls="values-content">Übung zur Umrechnung</button></h2>
 				<div class="wrapper" id="values-content"><div>
-					<p>Diese Übung legt den Fokus darauf, wie die oben genannten Rechenregeln angewendet werden, um Werte nachzuschlagen. Die Gleichungen in umgewandelter Form lauten:</p>
-					<table>
+					<p>Diese Übung legt den Fokus darauf, wie die oben genannten Rechenregeln angewendet werden, um Werte nachzuschlagen.</p>
+					<p>Aufgabe: Wie groß ist P(Z&nbsp;<span id="conversionTask"></span>)?</p>
+					<table id="reducedSNVTable" aria-label="Reduzierte Wertetabelle der Standardnormalverteilung">
 						<thead><tr><td>z</td><td>p = &Phi;(z)</td></tr></thead>
 						<tbody>
 							<tr><td>1.00</td><td>0.8413</td></tr>
@@ -102,7 +103,6 @@
 							<tr><td>1.96</td><td>0.9750</td></tr>
 						</tbody>
 					</table>
-					<p>Aufgabe: Wie groß ist P(Z&nbsp;<span id="conversionTask"></span>)?</p>
 					<form id="conversionForm" aria-labelledby="conversionLegend">
 						<fieldset>
 							<legend id="conversionLegend">Antwort auswählen</legend>
@@ -115,7 +115,6 @@
 						</fieldset>
 						<button id="conversionCheck" type="submit" disabled>Prüfen</button>
 						<button id="conversionNew" type="button">Neue Aufgabe</button>
-						</div>
 					</form>
 					<p id="conversionSolution" aria-live="polite"></p>
 				</div></div>

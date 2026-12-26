@@ -3,3 +3,32 @@
 @import "../../common/common-svg.less";
 
 @import "../../common/accordion.less";
+
+#reducedSNVTable,
+#conversionForm {
+	display: inline-block;
+	vertical-align: top;
+}
+
+#reducedSNVTable {
+	width: max-content;
+	border-collapse: collapse;
+	border: 1px solid @color3-Dark1;
+	margin: 0.5em 1em;
+
+	thead {
+		background-color: @color3-Dark1;
+		border-bottom: 1px solid @color3;
+		font-weight: bold;
+		text-align: right;
+	}
+
+	td {
+		padding: 0.1em 0.5em;
+		text-align: right;
+	}
+}
+
+#conversionForm button {
+	margin: 0.5em;
+}

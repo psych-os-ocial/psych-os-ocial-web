@@ -26,7 +26,7 @@ const linkListTodo: LinkList.linkListItem[] = [
 		title: "Normalverteilungstabelle",
 		short: "Wie wir P( Z &le; z ) und schwierigeres nachschlagen.",
 		type: "link",
-		href: "nv-tabelle/index.html"
+		href: "nv-tabelle/nv-tabelle.html"
 	}
 ];
 

@@ -1,5 +1,6 @@
 
 @import "../../common/colors.less";
+@import "../../common/basic.less";
 @import "../../common/common-svg.less";
 
 @import "../../common/accordion.less";
@@ -10,15 +11,20 @@
 	vertical-align: top;
 }
 
+#definitionLookUpCase>li.highlight {
+	border: .2em solid @color2;
+	box-shadow: 0 0 3px 1px @color2;
+}
+
 #reducedSNVTable {
 	width: max-content;
 	border-collapse: collapse;
-	border: 1px solid @color3-Dark1;
+	border: .2em solid @color3-Dark1;
 	margin: 0.5em 1em;
 
 	thead {
 		background-color: @color3-Dark1;
-		border-bottom: 1px solid @color3;
+		border-bottom: .2em solid @color3;
 		font-weight: bold;
 		text-align: right;
 	}

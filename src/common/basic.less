@@ -1,0 +1,18 @@
+
+.hiddenDisplay {
+	display: none !important;
+}
+
+.preamble {
+	color: @color3-Light2;
+}
+
+.quote {
+	font-style: italic;
+	&::before {
+		content: "\201E";
+	}
+	&::after {
+		content: "\201C";
+	}
+}

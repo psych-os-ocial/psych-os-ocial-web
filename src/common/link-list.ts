@@ -15,11 +15,11 @@ export function writeLinkList( list: linkListItem[] ): void {
 		html += '<li><div class="link-list-content">'
 			+ '<h2>' + item.title + '</h2>'
 			+ '<p>' + item.short + '</p>'
-			+ '</div><a class="button-link secondary" href="';
+			+ '</div><a class="button-link';
 		if( item.type === "download" ) {
-			html += 'lernmaterial/' + item.href + '" download>PDF herunterladen';
+			html += ' secondary" href="lernmaterial/' + item.href + '" download>PDF herunterladen';
 		} else {
-			html += item.href + '">Applikation öffnen';
+			html += '" href="' + item.href + '">Applikation öffnen';
 		}
 		html += '</a></li>';
 	}

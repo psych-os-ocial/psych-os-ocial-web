@@ -1,0 +1,46 @@
+
+@import "../common/colors.less";
+
+svg {
+	.fill0 { fill: @color0; }
+	.fill1 { fill: @color1; }
+	.fill2 { fill: @color2; }
+	.fill3 { fill: @color3; }
+
+	user-select: none;
+
+	.line {
+		fill: none;
+		stroke: #EEE;
+		stroke-width: 0.1;
+	}
+	.thin {
+		stroke-width: 0.05;
+	}
+	.grid {
+		stroke: #444;
+		stroke-width: 0.05;
+	}
+
+	text {
+		font-size: 0.8px;
+		font-family: math;
+		text-align: left;
+		text-anchor: start;
+		fill: #EEE;
+	}
+	.svgSub {
+		/** Because <math> inside svg won't work
+		 * and I'm not happy with `baseline-shift: sub` */
+		font-size: 73%;
+		baseline-shift: sub;
+	}
+	g.xLabel text {
+		text-align: center;
+		text-anchor: middle;
+	}
+	g.yLabel text {
+		text-align: end;
+		text-anchor: end;
+	}
+}

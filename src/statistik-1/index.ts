@@ -22,6 +22,11 @@ const linkListTodo: LinkList.linkListItem[] = [
 		short: "Visuelle Unterstützung zur Umfrage zu Zielen dieser Seite. Nicht zum Lernen relevant.",
 		type: "download",
 		href: "hindernisse_in_statistik.pdf"
+	}, {
+		title: "Normalverteilungstabelle",
+		short: "Wie wir P( Z &le; z ) und schwierigeres nachschlagen.",
+		type: "link",
+		href: "nv-tabelle/index.html"
 	}
 ];
 

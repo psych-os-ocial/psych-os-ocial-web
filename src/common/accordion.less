@@ -1,0 +1,43 @@
+
+div.accordion {
+	margin: 0.5em 0;
+	padding: 0.5em;
+	background: #333;
+}
+div.accordion>h2 {
+	margin-top: 0;
+}
+.accordion-toggle {
+	width: 100%;
+	padding: 0;
+	border: 0;
+	color: inherit;
+	background: transparent;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+.accordion-toggle::before {
+	content: "▸";
+	padding-right: 0.2em;
+}
+div.accordion.opened .accordion-toggle::before {
+	content: "▾";
+}
+div.accordion>div.wrapper {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.2s ease-out;
+}
+div.accordion.opened>div.wrapper {
+	grid-template-rows: 1fr;
+}
+div.accordion>div.wrapper>* {
+	overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	div.accordion>div.wrapper {
+		transition: none;
+	}
+}

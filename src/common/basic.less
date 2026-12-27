@@ -17,6 +17,15 @@ body {
 	line-height: 1.6;
 }
 
+.card {
+	margin: 1em;
+	padding: 0.3em .5em;
+	border: 0;
+	border-left: 0.25rem solid @color2;
+	border-radius: 0.4rem;
+	background: @colorBG1;
+}
+
 a {
 	color: @color3;
 	text-underline-offset: 0.18em;
@@ -30,6 +39,61 @@ button,
 input,
 select {
 	font: inherit;
+}
+
+.button {
+	display: inline-block;
+	margin: 0.5em 1em;
+	padding: 0.5em 1em;
+	border-radius: 0.5em;
+	border: 0;
+	color: @color2-dark3;
+	background: @color2;
+	font-weight: 700;
+	cursor: pointer;
+	text-decoration: none; // no underline for <a>
+	box-shadow: -1px -1px 1px 1px @color2-dark1 inset;
+
+	&:not(:disabled):hover {
+		color: @color2-dark2;
+		background: @color2-light1;
+		box-shadow: -1px -1px 1px 1px @color2 inset;
+	}
+	&:not(:disabled):active {
+		color: @color2-dark2;
+		background: @color2-light1;
+		box-shadow: -1px -1px 1px 1px @color2-light2 inset;
+	}
+	&:disabled {
+		cursor: not-allowed;
+		pointer-events: none;
+		color: @color2-dark3-desaturated;
+		background: @color2-desaturated;
+		box-shadow: none;
+	}
+}
+
+.button.secondary {
+	color: @color0;
+	background: @colorBG2;
+	box-shadow: none;
+
+	&:not(:disabled):hover {
+		color: @color3-light2;
+		background: @colorBG3;
+		box-shadow: none;
+	}
+
+	&:not(:disabled):active {
+		color: @color3-light2;
+		background: @color3-dark1;
+		box-shadow: none;
+	}
+	&:disabled {
+		color: #777;
+		background: #444;
+		box-shadow: none;
+	}
 }
 
 :focus-visible {
@@ -110,7 +174,7 @@ h3 {
 
 h1 {
 	margin: 0 0 1rem;
-	font-size: clamp(2rem, 5vw, 3.7rem);
+	font-size: clamp(2rem, 5vw, 3rem);
 	letter-spacing: -0.035em;
 }
 

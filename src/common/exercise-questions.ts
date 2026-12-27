@@ -23,7 +23,9 @@ export function renderExerciseQuestions( topics: ExerciseTopic[] ): void {
 		return;
 	}
 
-	let html = '<div class="exercise-list">';
+	let html = '<p>Die Aufgaben sind Single-Choice, es ist nur eine Antwortmöglichkeit korrekt.'
+		+ 'Trotzdem sind vor jeder Frage und Antwort ein Feld <button type="button" class="exercise-note" state="0" aria-label="Notiz für Frage/Antwort" title="Nur für Notiz, wird nicht ausgewertet.">&nbsp;</button> für eine Notiz, die nicht ausgewertet wird.</p>';
+	html += '<div class="exercise-list">';
 	for( let topicIndex = 0; topicIndex < topics.length; topicIndex++ ) {
 		const topic = topics[topicIndex];
 		html += `<section class="exercise-topic"><h2>${ topic.topic }</h2>`;
@@ -32,20 +34,16 @@ export function renderExerciseQuestions( topics: ExerciseTopic[] ): void {
 			const question = topic.questions[questionIndex];
 			const radioName = `exercise-${ topicIndex }-${ questionIndex }`;
 			const headingId = `${ radioName }-question`;
-			html += `<fieldset class="exercise-question" data-solution="${ question.solution }" aria-labelledby="${ headingId }">`;
+			html += `<fieldset class="card exercise-question" data-solution="${ question.solution }" aria-labelledby="${ headingId }">`;
 			html += `<div class="exercise-question-heading" id="${ headingId }">`;
-			html += `<button type="button" class="exercise-note" aria-label="Notiz für Frage" title="Nur für Notizen, wird nicht ausgewertet.">`;
-			html += '<span aria-hidden="true"></span>';
-			html += '</button>';
+			html += `<button type="button" class="exercise-note" state="0" aria-label="Notiz für Frage" title="Nur für Notiz, wird nicht ausgewertet.">&nbsp;</button>`;
 			html += `<span>${ question.question }</span>`;
 			html += '</div>';
 
 			for( let answerIndex = 0; answerIndex < question.answers.length; answerIndex++ ) {
 				const answerId = `${ radioName }-answer-${ answerIndex }`;
 				html += '<div class="exercise-answer">';
-				html += `<button type="button" class="exercise-note" aria-label="Notiz für Antwort" title="Nur für Notizen, wird nicht ausgewertet.">`;
-				html += '<span aria-hidden="true"></span>';
-				html += '</button>';
+				html += `<button type="button" class="exercise-note" state="0" aria-label="Notiz für Antwort" title="Nur für Notiz, wird nicht ausgewertet.">&nbsp;</button>`;
 				html += `<label for="${ answerId }">`;
 				html += `<input type="radio" name="${ radioName }" id="${ answerId }" value="${ answerIndex }" />`;
 				html += `<span>${ question.answers[answerIndex] }</span>`;
@@ -59,7 +57,7 @@ export function renderExerciseQuestions( topics: ExerciseTopic[] ): void {
 		html += '</section>';
 	}
 	html += '</div>';
-	html += '<button type="button" class="button-link exercise-check">Antworten überprüfen</button>';
+	html += '<button type="button" class="button exercise-check">Antworten überprüfen</button>';
 	html += '<p class="exercise-result" aria-live="polite"></p>';
 
 	container.innerHTML = html;
@@ -97,7 +95,7 @@ function checkAnswers( container: HTMLElement ): void {
 	let ans = "Du hast " + correctCount + " von " + questions.length + " Fragen korrekt beantwortet.<br />"
 
 	if( correctCount < pointsToPass ) {
-		ans += "Damit hättest du leider unter 50 % korrekt und wärst damit durchgefallen.";
+		ans += "Damit hättest du leider unter 50 % korrekt und wärst durchgefallen.";
 	} else {
 		const grade = 4.0 - ( correctCount - pointsToPass ) / ( maxPoints - pointsToPass ) * ( 4.0 - 1.0 );
 		ans += "Die Note beträgt damit circa " + grade.toFixed( 2 ) + ". Glückwunsch!";
@@ -106,15 +104,9 @@ function checkAnswers( container: HTMLElement ): void {
 }
 
 function cycleNote( note: HTMLButtonElement ): void {
-	const states = [ "", "✓", "×" ];
-	const marker = note.querySelector<HTMLElement>( "span" );
-	if( !marker ) {
-		return;
-	}
-
-	const currentIndex = states.indexOf( marker.textContent ?? "" );
+	const states = [ "&nbsp;", "✓", "×" ]; // '&nbsp;' for orientation of vertical alignment
+	const currentIndex = +( note.getAttribute( "state" ) || 0 );
 	const nextIndex = ( currentIndex + 1 ) % states.length;
-	const nextMarker = states[nextIndex];
-	marker.textContent = nextMarker;
-	note.dataset.note = nextMarker;
+	note.setAttribute( "state", "" + nextIndex );
+	note.innerHTML = states[ nextIndex ];
 }

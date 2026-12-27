@@ -30,13 +30,12 @@ let numberOfLines = 3, numberOfSteps = 3;
 const xPositions = [ 3, 6.5, 10 ];
 
 const svgProfileLines    = document.getElementById( "profileLines" )!;
-const svgProfileMarkers  = document.querySelector( "#profileMarkers" )!;
-const svgXLabel          = document.getElementById( "xLabel" )!;
-const svgLegend          = document.getElementById( "legend" )!;
+const svgProfileMarkers  = document.getElementById( "profileMarkers" )!;
+const svgXLabel          = document.querySelector<SVGGElement>( "g.xLabel" )!;
+const svgLegend          = document.querySelector<SVGGElement>( "g.legend" )!;
 const inputMWs           = document.querySelectorAll( '#MW input[type="number"]' )! as NodeListOf<HTMLInputElement>;
 const divAnalyses        = document.querySelectorAll( "#analysis .card>:nth-child(2)" )!;
 if( !svgProfileLines || !svgProfileMarkers || !svgXLabel || !svgLegend || !inputMWs || !divAnalyses ) {
-	// The previous "!"
 	throw new Error( "Could not find all required elements." );
 }
 

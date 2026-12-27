@@ -15,7 +15,7 @@ export function writeLinkList( list: linkListItem[] ): void {
 		html += '<li><div class="link-list-content">'
 			+ '<h2>' + item.title + '</h2>'
 			+ '<p>' + item.short + '</p>'
-			+ '</div><a class="button-link';
+			+ '</div><a class="button';
 		if( item.type === "download" ) {
 			html += ' secondary" href="lernmaterial/' + item.href + '" download>PDF herunterladen';
 		} else {

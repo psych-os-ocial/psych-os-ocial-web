@@ -1,0 +1,41 @@
+
+@import "colors.less";
+
+.link-list {
+	display: grid;
+	gap: 0.8rem;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1rem;
+		border: 1px solid #ffffff19;
+		border-radius: 0.65rem;
+		background: @colorBG1;
+	}
+
+	&-content {
+		min-width: 0;
+		flex: 1 1 auto;
+
+		h2 {
+			margin: 0 0 0.35rem;
+			color: @color0;
+			font-size: 1.1rem;
+		}
+
+		p {
+			margin: 0;
+			color: #c4c8d0;
+		}
+	}
+
+	li > .button {
+		flex: 0 0 auto;
+		white-space: nowrap;
+	}
+}

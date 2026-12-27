@@ -1,95 +1,23 @@
 
 @import "../../common/colors.less";
 @import "../../common/basic.less";
-@import "../../common/components.less";
+@import "../../common/common-svg.less";
 @import "../../common/accordion.less";
 
-.UniOSRot {    color: rgb(  172,    6,   52 ); }
-.UniOSGelb {   color: rgb(  251,  185,    0 ); }
-.UniOSGrau1 {  color: rgb(   62,   62,   62 ); }
-.UniOSGrau2 {  color: rgb(  128,  128,  128 ); }
-.UniOSGrau3 {  color: rgb(  229,  229,  229 ); }
-.Blau1 {       color: rgb(    5,   20,  110 ); }
-.Blau2 {       color: rgb(   37,  134,  166 ); }
-.Blau3 {       color: rgb(   45,  184,  197 ); }
-
-.color0 { color: @color0; }
-svg .fill0 { fill: @color0; }
-.color1 { color: @color1; }
-svg .fill1 { fill: @color1; }
-.color2 { color: @color2; }
-svg .fill2 { fill: @color2; }
-.color3 { color: @color3; }
-svg .fill3 { fill: @color3; }
-
-body {
-	color: @color0;
-}
-#title {
-	margin: 0 0 1.5rem;
-	color: @color0;
-	font-family: sans-serif;
-}
-h2 {
-	margin: .8em 0 .3em 0;
-	color: @color2;
-	font-family: sans-serif;
-}
-
-svg {
-	user-select: none;
+svg#profilePlot {
 	display: block;
-	width: min(100%, 55rem);
-	height: auto;
-
-	.line {
-		fill: none;
-		stroke: @color0;
-		stroke-width: 0.1;
-	}
-	.thin {
-		stroke-width: 0.05;
-	}
-	.grid {
-		stroke: @colorBG2;
-		stroke-width: 0.05;
-	}
-
-	text {
-		font-size: 0.8px;
-		font-family: sans-serif;
-		text-align: left;
-		text-anchor: start;
-		fill: @color0;
-	}
-	.svgSub {
-		/** Because <math> inside svg won't work
-			* and I'm not happy with `baseline-shift: sub` */
-		font-size: 73%;
-		baseline-shift: sub;
-	}
-	g#xLabel text {
-		text-align: center;
-		text-anchor: middle;
-	}
+	width: 100%;
 }
 
-button:not(.accordion-toggle) {
-	color: @color0;
-	background: @colorBG2;
-	margin: .5em;
-	padding: 0.3em 1em;
-	border-radius: 0.5em;
-	user-select: none;
+.tdLabelA svg {
+	display: inline-block;
 }
-button:not(.accordion-toggle):active {
-	background: @colorBG0;
+
+button.button {
+	margin: 0.5em 0.2em;
 }
 
 .card {
-	margin: 1em;
-	padding: 0.3em .5em;
-	border-left: 0.2em solid @color2;
 	background: @colorBG2;
 }
 .card>:first-child {
@@ -146,7 +74,6 @@ button:not(.accordion-toggle):active {
 
 	input {
 		width: 100%;
-		box-sizing: border-box;
 		text-align: center;
 		padding: 0.4em 0.2em;
 		border-radius: 0.3em;

@@ -19,8 +19,8 @@
 			<p>Zum ersten wird P(Z&nbsp;&ge;&nbsp;z) schlicht aus der Gegenwahrscheinlichkeit berechnet: P(Z&nbsp;&ge;&nbsp;z) = 1 - P(Z&nbsp;&le;&nbsp;z). Also die Summe muss 100 % ergeben, sprich: wenn 84.13&nbsp;% einen IQ unter 115 haben, müssen 15.87&nbsp;% einen IQ über 115 haben. Daher genügen Werte für P(Z&nbsp;&le;&nbsp;z).</p>
 			<p>Zum zweiten wird die Spiegelsymmetrie der Dichtefunktion verwendet &phi;(-z) = &phi;(z), wodurch gilt: &Phi;(z) = 1 - &Phi;(-z) bzw. P(Z&nbsp;&le;&nbsp;z) = 1 - P(Z&nbsp;&le;&nbsp;-z). Daher genügen Werte für z&nbsp;&ge;&nbsp;0.</p>
 
-			<span x="2.25" y="9">Dichtefunktion &phi;(x)</span>
-			<svg id="profilePlot" viewBox="0 0 20 7" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="plotTitleDensity">
+			<span x="2.25" y="9">Dichtefunktion &phi;(z)</span>
+			<svg class="mainPlot" viewBox="0 0 20 7" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="plotTitleDensity">
 				<title id="plotTitleDensity">Dichtefunktion der Standardnormalverteilung</title>
 				<defs>
 					<clipPath id="densityClipArea">
@@ -50,8 +50,8 @@
 				</g>
 			</svg>
 
-			<span x="2.25" y="9">Verteilungsfunktion &Phi;(x)</span>
-			<svg id="profilePlot" viewBox="0 0 20 7" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="plotTitleDistribution">
+			<span x="2.25" y="9">Verteilungsfunktion &Phi;(z)</span>
+			<svg class="mainPlot" viewBox="0 0 20 7" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="plotTitleDistribution">
 				<title id="plotTitleDistribution">Verteilungsfunktion der Standardnormalverteilung</title>
 				<path class="line grid"
 					d="M 2,5 V 1 H 18 V 5 M 2,3 H 18 M 4,1 V 5 M 6,1 V 5 M 8,1 V 5 M 12,1 V 5 M 14,1 V 5 M 16,1 V 5" />
@@ -120,8 +120,8 @@
 							<label><input type="radio" name="conversionAnswer" value="0.0505"/>0.0505</label>
 							<label><input type="radio" name="conversionAnswer" value="0.0250"/>0.0250</label>
 						</fieldset>
-						<button id="conversionCheck" type="submit" disabled>Prüfen</button>
-						<button id="conversionNew" type="button">Neue Aufgabe</button>
+						<button class="button" type="submit" id="conversionCheck" disabled>Prüfen</button>
+						<button class="button" type="button" id="conversionNew">Neue Aufgabe</button>
 					</form>
 					<p id="conversionSolution" aria-live="polite"></p>
 				</div></div>
@@ -133,7 +133,6 @@
 					<p>Todo. Falls du an diesem Inhalt interessiert bist, freue ich mich über dein Mitwirken oder Anregungen.</p>
 					<p>Allgemein: P(a&nbsp;&le;&nbsp;Z&nbsp;&le;&nbsp;b) = P(Z&nbsp;&le;&nbsp;b) - P(Z&nbsp;&le;&nbsp;a)</p>
 					<p>Bei zweiseitigen Tests / ungerichteter Hypothesen schlagen wir nur die Hälfte der Irrtumswahrscheinlichkeit &alpha; nach.<br />Z.B. Konfidenzkoeffizient c&nbsp;=&nbsp;95&nbsp;% &DoubleRightArrow; &alpha;&nbsp;=&nbsp;0.05 &DoubleRightArrow; z<span style="baseline-shift:sub;font-size:73%">(1-&alpha;/2)</span> = 1.96 (z-Wert für p-Wert 0.975).</p>
-				</p>
 				</div></div>
 			</div>
 
@@ -144,7 +143,6 @@
 					<p>Diese Übung bezieht sich ausschließlich auf die Standard-Normalverteilung. Wir nutzen &phi; bzw. &Phi; um zu kennzeichnen, dass wir nicht irgendeine Funktion f bzw. F nutzen. Zudem sind unsere Zufallsvariable X (z.B. Intelligenzquotient) und der nachzuschlagende Wert x (z.B. 115) z&#8209;transformiert, gekennzeichnet durch Z bzw. z (in diesem Beispiel +1).</p>
 					<p>Außerdem könnte dieses P(Z&nbsp;&ge;&nbsp;z) = 1 - P(Z&nbsp;&le;&nbsp;z) aufstoßen. Wieso P(Z&nbsp;&le;&nbsp;z) statt P(Z&nbsp;&lt;&nbsp;z)? Das ist identisch, denn P(Z&nbsp;=&nbsp;z)&nbsp;=&nbsp;0, denn niemand ist exakt 1.7400&hellip;&nbsp;m groß, ähnlich dem Fakt 0.<span style="text-decoration:overline">9</span>&nbsp;=&nbsp;1.</p>
 					<p><span class="quote">Und warum steht in meinem Skript dann f(x)&nbsp;=&nbsp;P(X&nbsp;=&nbsp;x)?</span> Das stammt wohl aus dem Kapitel &bdquo;<em>Diskrete</em> Wahrscheinlichkeitsverteilungen&ldquo; und meint eine Wahrscheinlichkeitsfunktion. Beispiel: Ein Würfel zeigt zeigt 1, 2, 3, 4, 5 oder 6, aber niemals &pi;, denn er ist diskret und damit ist P(X&nbsp;=&nbsp;3) sehr wohl möglich. Dagegen ist die Standardnormalverteilung ist eine <em>stetige</em> (werte-kontinuierliche) Wahrscheinlichkeitsverteilung, daher sprechen wir von der &bdquo;(Wahrscheinlichkeits-)<em>Dichte</em>funktion&ldquo;.</p>
-				</p>
 				</div></div>
 			</div>
 

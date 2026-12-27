@@ -54,6 +54,17 @@ select {
 		white-space: nowrap;
 	}
 
+	.logo {
+		display: inline-flex;
+		align-items: center;
+		flex: 0 0 auto;
+
+		img {
+			width: 2rem;
+			height: 2rem;
+		}
+	}
+
 	nav {
 		display: flex;
 		flex-wrap: wrap;
@@ -107,26 +118,12 @@ h2 {
 	color: @color2;
 }
 
-.lead {
-	max-width: 48rem;
-	color: #c4c8d0;
-	font-size: 1.15rem;
-}
-
-.site-footer {
-	margin-top: 3rem;
-	padding-top: 1.25rem;
-	border-top: 1px solid #ffffff1a;
-	color: #aeb3be;
-	font-size: 0.9rem;
-}
-
 .hiddenDisplay {
 	display: none !important;
 }
 
 .preamble {
-	color: @color3-Light2;
+	color: @color3-light2;
 }
 
 .quote {

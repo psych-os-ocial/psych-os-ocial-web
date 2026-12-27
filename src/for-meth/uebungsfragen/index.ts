@@ -1,5 +1,5 @@
 
 import { renderExerciseQuestions } from "../../common/exercise-questions";
-import { questions } from "./questions";
+import { topics } from "./questions";
 
-renderExerciseQuestions( questions );
+renderExerciseQuestions( topics );

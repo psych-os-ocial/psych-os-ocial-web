@@ -28,6 +28,30 @@ button.button {
 	strong {
 		color: @color1;
 	}
+
+	svg {
+		.means text {
+			text-align: center;
+			text-anchor: middle;
+			font-size: 1px;
+			fill: @color0-dark2;
+		}
+		.diffArrows {
+			// stroke: @color2 !important;
+		}
+		.diffValues text {
+			text-align: center;
+			text-anchor: middle;
+			// fill: @color2;
+		}
+		.grid {
+			stroke: @color0-dark1;
+		}
+	}
+	#diffAnalysisB .diffValues text {
+		text-align: end;
+		text-anchor: end;
+	}
 }
 
 #MW {

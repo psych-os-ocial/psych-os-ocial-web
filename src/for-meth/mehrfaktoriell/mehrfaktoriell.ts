@@ -39,6 +39,37 @@ if( !svgProfileLines || !svgProfileMarkers || !svgXLabel || !svgLegend || !input
 	throw new Error( "Could not find all required elements." );
 }
 
+interface interactionDetails {
+	svg: HTMLElement & SVGElement;
+	legendA3: SVGElement;
+	legendB3: SVGElement;
+	means: SVGGElement;
+	diffArrows: SVGGElement;
+	diffValues: SVGGElement;
+	analysis: SVGGElement;
+	braces: SVGElement[];
+	textAnalysis: SVGTextElement[];
+};
+const out = {
+	haupteffektA: document.querySelector<HTMLParagraphElement>( "#analysis #haupteffektA" )!,
+	haupteffektB: document.querySelector<HTMLParagraphElement>( "#analysis #haupteffektB" )!,
+	interactionShort: document.querySelector<HTMLParagraphElement>( "#analysis #interactionShort" )!,
+	interactionLong: document.querySelector<HTMLParagraphElement>( "#analysis #interactionLong" )!,
+	interactionDetails: [ {}, {} ] as interactionDetails[],
+};
+out.interactionDetails[ 0 ].svg = document.querySelector<HTMLElement & SVGElement>( "#analysis #diffAnalysisA" )!;
+out.interactionDetails[ 1 ].svg = document.querySelector<HTMLElement & SVGElement>( "#analysis #diffAnalysisB" )!;
+out.interactionDetails.forEach( ( details ) => {
+	details.legendA3 = details.svg.querySelector<SVGElement>( ".legendA .A3" )!;
+	details.legendB3 = details.svg.querySelector<SVGElement>( ".legendB .B3" )!;
+	details.means = details.svg.querySelector<SVGGElement>( 'g.means' )!;
+	details.diffArrows = details.svg.querySelector<SVGGElement>( 'g.diffArrows' )!;
+	details.diffValues = details.svg.querySelector<SVGGElement>( 'g.diffValues' )!;
+	details.analysis = details.svg.querySelector<SVGGElement>( "g.analysis" )!;
+	details.braces = Array.from( details.analysis.querySelectorAll( 'g.braces *' )! as NodeListOf<SVGElement> );
+	details.textAnalysis = Array.from( details.analysis.querySelectorAll( 'text' )! as NodeListOf<SVGTextElement> );
+} );
+
 const profileDashArrays = [ "none", "0.3, 0.3", "0.1, 0.2" ];
 
 /** Call this if either `faktorstufen` or `currentAbscissa` has changed. */
@@ -256,62 +287,149 @@ function writeAnalysis() {
 		}
 		return ans;
 	}
-	divAnalyses[ 0 ].innerHTML = writeAnalysisHaupteffekt(
+	out.haupteffektA.innerHTML = writeAnalysisHaupteffekt(
 		"a", randmittelwerte[ 0 ], faktorstufen[ 0 ], faktorstufen[ 1 ] );
-	divAnalyses[ 1 ].innerHTML = writeAnalysisHaupteffekt(
+	out.haupteffektB.innerHTML = writeAnalysisHaupteffekt(
 		"b", randmittelwerte[ 1 ], faktorstufen[ 1 ], faktorstufen[ 0 ] );
 
 	// Interaktion
-	let tmp = "";
-	let interaktion = false;
-	function writeTestInteraktion(
-		indexA0: number|string, indexA1: number|string, indexB0: number|string, indexB1: number|string,
-		ab00: number, ab01: number, ab10: number, ab11: number
-	) {
-		const difference = ab01 - ab00 - ab11 + ab10;
-		const isEqual = Math.abs( difference ) < 1e-8;
-		const floatEqual = Math.abs( difference ) < 0.01;
-		let ans = ( "<p>Test, ob die Differenz von " + mathmlSub( "a", indexA0 ) + " zu " + mathmlSub( "a", indexA1 )
-			+ " die gleiche für " + mathmlSub( "b", indexB0 ) + " und für " + mathmlSub( "b", indexB1 ) + " ist:"
-			+ "<br />"
-			+ `${mathmlMeanAB( indexB1, indexA0 )} - ${mathmlMeanAB( indexB0, indexA0 )} = ${ab01} - ${ab00} = ${ab01 - ab00}`
-			+ " <strong>" + ( isEqual ? "=" : ( floatEqual ? "≈" : "≠" ) ) + "</strong> "
-			+ `${mathmlMeanAB( indexB1, indexA1 )} - ${mathmlMeanAB( indexB0, indexA1 )} = ${ab11} - ${ab10} = ${ab11 - ab10}`
-			+ "<br />"
-			+ "<strong>⇒</strong> " + ( isEqual ? "hier keine " : ( floatEqual ? "hier (fast) keine " : "" ) ) + "Interaktion."
-			+ "</p>"
-		);
-		if( !floatEqual ) { interaktion = true; }
-		return ans;
-	}
-	tmp += writeTestInteraktion( "1", "2", "1", "2",
-		zellenMW[ 0 ][ 0 ], zellenMW[ 0 ][ 1 ], zellenMW[ 1 ][ 0 ], zellenMW[ 1 ][ 1 ] );
+
+	// Update table
 	if( faktorstufen[ 0 ] === 3 ) {
-		tmp += writeTestInteraktion( "1", "3", "1", "2",
-			zellenMW[ 0 ][ 0 ], zellenMW[ 0 ][ 2 ], zellenMW[ 1 ][ 0 ], zellenMW[ 1 ][ 2 ] );
+		out.interactionDetails[ 0 ].legendA3.removeAttribute( "visibility" );
+		out.interactionDetails[ 1 ].legendA3.removeAttribute( "visibility" );
+		// Show bottom braces - HACK: undo hiding of [0] instead of [1]
+		out.interactionDetails[ 0 ].braces[ 0 ].removeAttribute( "visibility" );
+		out.interactionDetails[ 0 ].textAnalysis[ 0 ].removeAttribute( "visibility" );
+		// Move right braces right
+		out.interactionDetails[ 1 ].analysis.removeAttribute( "transform" );
+	} else {
+		out.interactionDetails[ 0 ].legendA3.setAttribute( "visibility", "hidden" );
+		out.interactionDetails[ 1 ].legendA3.setAttribute( "visibility", "hidden" );
+		// Hide bottom braces - HACK: hide [0] instead of [1]
+		out.interactionDetails[ 0 ].braces[ 0 ].setAttribute( "visibility", "hidden" );
+		out.interactionDetails[ 0 ].textAnalysis[ 0 ].setAttribute( "visibility", "hidden" );
+		// Move right braces left
+		out.interactionDetails[ 1 ].analysis.setAttribute( "transform", "translate(-3)" );
 	}
 	if( faktorstufen[ 1 ] === 3 ) {
-		tmp += writeTestInteraktion( "1", "2", "1", "3",
-			zellenMW[ 0 ][ 0 ], zellenMW[ 0 ][ 1 ], zellenMW[ 2 ][ 0 ], zellenMW[ 2 ][ 1 ] );
+		out.interactionDetails[ 0 ].legendB3.removeAttribute( "visibility" );
+		out.interactionDetails[ 1 ].legendB3.removeAttribute( "visibility" );
+		// Move bottom braces down
+		if( faktorstufen[ 0 ] === 3 ) {
+			out.interactionDetails[ 0 ].analysis.removeAttribute( "transform" );
+		} else {
+			// HACK: move left to use [1] instead of [0]
+			out.interactionDetails[ 0 ].analysis.setAttribute( "transform", "translate(-3)" );
+		}
+		// Show right braces
+		out.interactionDetails[ 1 ].braces[ 1 ].removeAttribute( "visibility" );
+		out.interactionDetails[ 1 ].textAnalysis[ 1 ].removeAttribute( "visibility" );
+	} else {
+		out.interactionDetails[ 0 ].legendB3.setAttribute( "visibility", "hidden" );
+		out.interactionDetails[ 1 ].legendB3.setAttribute( "visibility", "hidden" );
+		// Move bottom braces up
+		if( faktorstufen[ 0 ] === 3 ) {
+			out.interactionDetails[ 0 ].analysis.setAttribute( "transform", "translate(0,-3)" );
+		} else {
+			// HACK: move left to use [1] instead of [0]
+			out.interactionDetails[ 0 ].analysis.setAttribute( "transform", "translate(-3,-3)" );
+		}
+		// Hide right braces
+		out.interactionDetails[ 1 ].braces[ 1 ].setAttribute( "visibility", "hidden" );
+		out.interactionDetails[ 1 ].textAnalysis[ 1 ].setAttribute( "visibility", "hidden" );
 	}
 	if( ( faktorstufen[ 0 ] === 3 ) && ( faktorstufen[ 1 ] === 3 ) ) {
-		tmp += writeTestInteraktion( "1", "3", "1", "3",
-			zellenMW[ 0 ][ 0 ], zellenMW[ 0 ][ 2 ], zellenMW[ 2 ][ 0 ], zellenMW[ 2 ][ 2 ] );
+		out.interactionDetails[ 0 ].svg.setAttribute( "viewBox", "0 0 17 15" );
+		out.interactionDetails[ 0 ].svg.setAttribute( "style", "width:17em" );
+		out.interactionDetails[ 1 ].svg.setAttribute( "viewBox", "0 0 20.5 11" );
+		out.interactionDetails[ 1 ].svg.setAttribute( "style", "width:20.5em" );
+	} else if( ( faktorstufen[ 0 ] === 3 ) && ( faktorstufen[ 1 ] === 2 ) ) {
+		out.interactionDetails[ 0 ].svg.setAttribute( "viewBox", "0 0 17 13.5" );
+		out.interactionDetails[ 0 ].svg.setAttribute( "style", "width:17em" );
+		out.interactionDetails[ 1 ].svg.setAttribute( "viewBox", "0 0 20.5 9" );
+		out.interactionDetails[ 1 ].svg.setAttribute( "style", "width:20.5em" );
+	} else if( ( faktorstufen[ 0 ] === 2 ) && ( faktorstufen[ 1 ] === 3 ) ) {
+		out.interactionDetails[ 0 ].svg.setAttribute( "viewBox", "0 0 14 15" );
+		out.interactionDetails[ 0 ].svg.setAttribute( "style", "width:14em" );
+		out.interactionDetails[ 1 ].svg.setAttribute( "viewBox", "0 0 17.5 11" );
+		out.interactionDetails[ 1 ].svg.setAttribute( "style", "width:17.5em" );
+	} else { // 2x2
+		out.interactionDetails[ 0 ].svg.setAttribute( "viewBox", "0 0 14 13.5" );
+		out.interactionDetails[ 0 ].svg.setAttribute( "style", "width:14em" );
+		out.interactionDetails[ 1 ].svg.setAttribute( "viewBox", "0 0 17.5 9" );
+		out.interactionDetails[ 1 ].svg.setAttribute( "style", "width:17.5em" );
 	}
+	const differencesA: number[][] = [ [], [], [] ], differencesB: number[][] = [ [], [], [] ];
+	let tmpMeans = "";
+	let diffArrowsA = "", diffArrowsB = "";
+	let diffValuesA = "", diffValuesB = "";
+	for( let ia = 0; ia < faktorstufen[ 0 ]; ia++ ) {
+		for( let ib = 0; ib < faktorstufen[ 1 ]; ib++ ) {
+			tmpMeans += `<text x="${ 4 + 3 * ia }" y="${ 4.5 + 3 * ib }">${ zellenMW[ ib ][ ia ] }</text>`;
+			if( ia > 0 ) {
+				const diffA = zellenMW[ ib ][ ia ] - zellenMW[ ib ][ ia-1 ];
+				differencesA[ ib ][ ia ] = diffA;
+				diffArrowsA += `<use x="${ 3 * ia }" y="${ 3 * ib }" href="#diffArrowA" />`;
+				diffValuesA += `<text x="${ 2.5 + 3 * ia }" y="${ 3 + 3 * ib }">${ ( diffA > 0 ? "+" : "" ) + diffA }</text>`;
+			}
+			if( ib > 0 ) {
+				const diffB = zellenMW[ ib ][ ia ] - zellenMW[ ib-1 ][ ia ];
+				differencesB[ ib ][ ia ] = diffB;
+				diffArrowsB += `<use x="${ 3 * ia }" y="${ 3 * ib }" href="#diffArrowB" />`;
+				diffValuesB += `<text x="${ 3 + 3 * ia }" y="${ 2.5 + 3 * ib }">${ ( diffB > 0 ? "+" : "" ) + diffB }</text>`;
+			}
+		}
+	}
+	out.interactionDetails[ 0 ].means.innerHTML = tmpMeans;
+	out.interactionDetails[ 1 ].means.innerHTML = tmpMeans;
+	out.interactionDetails[ 0 ].diffArrows.innerHTML = diffArrowsA;
+	out.interactionDetails[ 1 ].diffArrows.innerHTML = diffArrowsB;
+	out.interactionDetails[ 0 ].diffValues.innerHTML = diffValuesA;
+	out.interactionDetails[ 1 ].diffValues.innerHTML = diffValuesB;
 
-	if( interaktion ) {
-		tmp = "<strong>Ja</strong>, liegt vor.<br />" + tmp;
-	} else {
-		tmp = "<strong>Nein</strong>, liegt nicht vor.<br />" + tmp;
+	// Detect Interaktion
+	let interaktion = false;
+	// Detect Interaktion via diff of A
+	for( let ia = 1; ia < faktorstufen[ 0 ]; ia++ ) {
+		// HACK: may be moved to the left. if so, use [1] instead of [0]
+		const hackA = ( faktorstufen[ 0 ] === 2 ) ? ( 1 ) : ( ia - 1 );
+		if(
+			differencesA[ 0 ][ ia ] !== differencesA[ 1 ][ ia ]
+			|| ( ( faktorstufen[ 1 ] === 3 ) && ( differencesA[ 0 ][ ia ] !== differencesA[ 2 ][ ia ] ) )
+		) {
+			interaktion = true;
+			out.interactionDetails[ 0 ].textAnalysis[ hackA ].innerHTML = "Interferenz";
+		} else {
+			out.interactionDetails[ 0 ].textAnalysis[ hackA ].innerHTML = "gleich";
+		}
 	}
-	divAnalyses[ 2 ].innerHTML = tmp;
+	// Detect Interaktion via diff of B
+	for( let ib = 1; ib < faktorstufen[ 1 ]; ib++ ) {
+		if(
+			differencesB[ ib ][ 0 ] !== differencesB[ ib ][ 1 ]
+			|| ( ( faktorstufen[ 0 ] === 3 ) && ( differencesB[ ib ][ 0 ] !== differencesB[ ib ][ 2 ] ) )
+		) {
+			// interaktion = true would be redundant.
+			out.interactionDetails[ 1 ].textAnalysis[ ib - 1 ].innerHTML = "Interferenz";
+		} else {
+			out.interactionDetails[ 1 ].textAnalysis[ ib - 1 ].innerHTML = "gleich";
+		}
+	}
+	if( interaktion ) {
+		out.interactionShort.innerHTML = "<strong>Ja</strong>, liegt vor.";
+		out.interactionLong.innerHTML = "<strong>⇒</strong> Die Differenzen der Mittelwerte zweier Faktorstufen von A sind unterscheiden sich je nach Faktorstufe von B. ⇔ Es liegt Interaktion vor.";
+	} else {
+		out.interactionShort.innerHTML = "<strong>Nein</strong>, liegt nicht vor.";
+		out.interactionLong.innerHTML = "<strong>⇒</strong> Die Differenzen der Mittelwerte zweier Faktorstufen von A sind jeweils gleich für alle Faktorstufen von B. ⇔ Es liegt keine Interaktion vor.";
+	}
 
 	// Ordinalität
 	if( interaktion === false ) {
 		divAnalyses[ 3 ].innerHTML = "Keine.";
 		return;
 	}
-	tmp = "";
+	let tmp = "";
 	const interaktionLinie = [ false, false ];
 	function writeTestOrdinal( line: number, indexLine0: number, indexLine1: number ) {
 		const labelLine = ( line === 0 ) ? "a" : "b";
@@ -548,6 +666,7 @@ readBackMwInputs();
 updatedLineAndStepData();
 profilePlot(); // Call once for initial drawing.
 
+// Export for inline HTML handlers
 Object.assign( window, {
 	changeAB,
 	setFaktorstufen,
